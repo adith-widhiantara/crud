@@ -1,8 +1,6 @@
 # Laravel Advanced CRUD Generator
 
-
-[![codecov](https://codecov.io/github/adith-widhiantara/laravel-async-audit-logger/graph/badge.svg?token=XFF8U1T1TK)](https://codecov.io/github/adith-widhiantara/laravel-async-audit-logger)
-
+[![codecov](https://codecov.io/github/adith-widhiantara/crud/graph/badge.svg?token=3S5US4ZXG8)](https://codecov.io/github/adith-widhiantara/crud)
 
 **Laravel CRUD Generator** is a powerful package designed to accelerate backend development. It provides a full suite of
 features including **Auto-Discovery Routes**, **Dynamic Database Schema Validation**, **Bulk Operations**, and
