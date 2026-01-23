@@ -179,11 +179,16 @@ class MakeCrudCommandTest extends TestCase
         // Allow migration creator to ensure directory exists
         File::shouldReceive('ensureDirectoryExists')->andReturn(true);
 
-        // Expect makeDirectory calls
+        // 1. Specific Expectations (Test Logic): Pastikan folder ini DIBUAT
         File::shouldReceive('makeDirectory')->with(app_path('Models'), 0755, true)->once();
         File::shouldReceive('makeDirectory')->with(app_path('Http/Services'), 0755, true)->once();
         File::shouldReceive('makeDirectory')->with(app_path('Http/Controllers'), 0755, true)->once();
         File::shouldReceive('makeDirectory')->with(base_path('tests/Feature'), 0755, true)->once();
+
+        // 2. Fallback / Fix for CI (Internal Laravel calls):
+        File::shouldReceive('makeDirectory')
+            ->andReturn(true)
+            ->byDefault();
 
         // Expect put calls (file generation)
         File::shouldReceive('put')->andReturn(true);
