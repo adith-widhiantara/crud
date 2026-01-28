@@ -25,7 +25,8 @@ class BaseCrudControllerTest extends TestCase
 
         $this->serviceMock = Mockery::mock(BaseCrudService::class);
 
-        $this->controller = new class ($this->serviceMock) extends BaseCrudController {
+        $this->controller = new class($this->serviceMock) extends BaseCrudController
+        {
             protected $service;
 
             protected string $storeRequest = TestCrudRequest::class;
@@ -56,7 +57,8 @@ class BaseCrudControllerTest extends TestCase
     {
         $this->serviceMock->shouldReceive('model')->andReturn(new ControllerTestModel);
 
-        $controller = new class ($this->serviceMock) extends BaseCrudController {
+        $controller = new class($this->serviceMock) extends BaseCrudController
+        {
             protected $service;
 
             public function __construct($service)
@@ -210,9 +212,12 @@ class BaseCrudControllerTest extends TestCase
     /** @test */
     public function bulk_handles_non_existent_request_class()
     {
-        $controller = new class ($this->serviceMock) extends BaseCrudController {
+        $controller = new class($this->serviceMock) extends BaseCrudController
+        {
             protected $service;
+
             protected string $storeRequest = 'NonExistentClass'; // Class does not exist
+
             protected string $updateRequest = TestCrudRequest::class; // Avoid CrudRequest logic
 
             public function __construct($service)
@@ -239,9 +244,12 @@ class BaseCrudControllerTest extends TestCase
     /** @test */
     public function bulk_handles_request_class_without_rules_method()
     {
-        $controller = new class ($this->serviceMock) extends BaseCrudController {
+        $controller = new class($this->serviceMock) extends BaseCrudController
+        {
             protected $service;
+
             protected string $storeRequest = RequestWithoutRules::class;
+
             protected string $updateRequest = TestCrudRequest::class; // Avoid CrudRequest logic
 
             public function __construct($service)
@@ -283,12 +291,16 @@ class BaseCrudControllerTest extends TestCase
 
         $this->assertInstanceOf(JsonResponse::class, $response);
     }
+
     /** @test */
     public function bulk_executes_route_resolver_in_request()
     {
-        $controller = new class ($this->serviceMock) extends BaseCrudController {
+        $controller = new class($this->serviceMock) extends BaseCrudController
+        {
             protected $service;
+
             protected string $storeRequest = RequestWithRoute::class;
+
             protected string $updateRequest = TestCrudRequest::class; // Avoid CrudRequest logic
 
             public function __construct($service)
@@ -306,7 +318,7 @@ class BaseCrudControllerTest extends TestCase
         // Mock route
         $route = (new \Illuminate\Routing\Route('POST', '/bulk', []))->bind(new Request);
         $request = Request::create('/bulk', 'POST', []);
-        $request->setRouteResolver(fn() => $route);
+        $request->setRouteResolver(fn () => $route);
 
         $this->serviceMock->shouldReceive('bulkHandle')->once()->andReturn([]);
 
@@ -335,10 +347,10 @@ class RequestWithRoute extends \Illuminate\Foundation\Http\FormRequest
     {
         // Accessing route should trigger the resolver closure
         $this->route();
+
         return [];
     }
 }
-
 
 class ControllerTestModel extends CrudModel
 {

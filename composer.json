@@ -37,6 +37,7 @@
   "require-dev": {
     "laravel/pint": "dev-main",
     "orchestra/testbench": "^9.0",
+    "phpbench/phpbench": "^1.4",
     "phpunit/phpunit": "^11.5"
   },
   "autoload-dev": {

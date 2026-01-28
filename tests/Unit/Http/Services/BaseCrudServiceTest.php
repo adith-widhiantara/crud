@@ -260,7 +260,8 @@ class BaseCrudServiceTest extends TestCase
     /** @test */
     public function it_throws_exception_if_wildcard_column_is_used()
     {
-        $model = new class extends ServiceTestModel {
+        $model = new class extends ServiceTestModel
+        {
             public function getShowOnListColumns(): array
             {
                 return ['test_models.*']; // Invalid
@@ -268,7 +269,8 @@ class BaseCrudServiceTest extends TestCase
         };
 
         // Mock service to use this model
-        $service = new class ($model) extends BaseCrudService {
+        $service = new class($model) extends BaseCrudService
+        {
             protected $model;
 
             public function __construct($model)
@@ -421,14 +423,16 @@ class BaseCrudServiceTest extends TestCase
         ServiceTestModel::create(['name' => 'Item 2', 'related_model_id' => $related2->id]);
 
         // Mock Service with nested search column
-        $model = new class extends ServiceTestModel {
+        $model = new class extends ServiceTestModel
+        {
             public function searchableColumns(): array
             {
                 return ['related.description'];
             }
         };
 
-        $service = new class ($model) extends BaseCrudService {
+        $service = new class($model) extends BaseCrudService
+        {
             protected $model;
 
             public function __construct($model)
@@ -482,6 +486,7 @@ class BaseCrudServiceTest extends TestCase
         $this->assertCount(1, $result);
         $this->assertEquals('A', $result->first()->name);
     }
+
     /** @test */
     public function it_ignores_filter_column_not_in_allowed_filters()
     {
@@ -503,14 +508,16 @@ class BaseCrudServiceTest extends TestCase
     {
         $service = new ConcreteService;
 
-        $model = new class extends ServiceTestModel {
+        $model = new class extends ServiceTestModel
+        {
             public function getShowOnListColumns(): array
             {
                 return ['related.*']; // Invalid wildcard on relation
             }
         };
 
-        $service = new class ($model) extends BaseCrudService {
+        $service = new class($model) extends BaseCrudService
+        {
             protected $model;
 
             public function __construct($model)
@@ -544,7 +551,7 @@ class ServiceTestModel extends CrudModel
 
     public function filterableColumns(): array
     {
-        return [$this->table . '.status', 'price', 'related.description'];
+        return [$this->table.'.status', 'price', 'related.description'];
     }
 
     public function searchableColumns(): array

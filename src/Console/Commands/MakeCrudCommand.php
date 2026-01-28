@@ -2,10 +2,10 @@
 
 namespace Adithwidhiantara\Crud\Console\Commands;
 
+use Adithwidhiantara\Crud\Generators\CrudStub;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
-use Adithwidhiantara\Crud\Generators\CrudStub;
 
 class MakeCrudCommand extends Command
 {
@@ -45,7 +45,7 @@ class MakeCrudCommand extends Command
     protected function generateModel(string $name): void
     {
         // Pastikan direktori Models ada
-        if (!File::exists(app_path('Models'))) {
+        if (! File::exists(app_path('Models'))) {
             File::makeDirectory(app_path('Models'), 0755, true);
         }
 
@@ -59,7 +59,7 @@ class MakeCrudCommand extends Command
 
         // make factory
         $this->call('make:factory', [
-            'name' => $name . 'Factory',
+            'name' => $name.'Factory',
             '--model' => $name,
         ]);
 
@@ -102,7 +102,7 @@ class MakeCrudCommand extends Command
     protected function generateUnitTest(string $name): void
     {
         $directory = base_path('tests/Feature');
-        if (!File::exists($directory)) {
+        if (! File::exists($directory)) {
             File::makeDirectory($directory, 0755, true);
         }
 
@@ -124,9 +124,10 @@ class MakeCrudCommand extends Command
         File::put($path, $content);
         $this->info("✅ Unit Test created: tests/Feature/{$name}ControllerTest.php");
     }
+
     protected function createFile(string $directory, string $filename, string $content, string $type, string $entityName): void
     {
-        if (!File::exists($directory)) {
+        if (! File::exists($directory)) {
             File::makeDirectory($directory, 0755, true);
         }
 
@@ -139,7 +140,7 @@ class MakeCrudCommand extends Command
         }
 
         File::put($path, $content);
-        $relativePath = Str::replace(base_path() . '/', '', $path);
+        $relativePath = Str::replace(base_path().'/', '', $path);
         $this->info("✅ {$type} created: {$relativePath}");
     }
 }

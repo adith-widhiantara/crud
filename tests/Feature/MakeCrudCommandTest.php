@@ -147,6 +147,7 @@ class MakeCrudCommandTest extends TestCase
         $migrations = File::glob(database_path('migrations/*_create_user_profiles_table.php'));
         $this->assertCount(1, $migrations, 'Migration user_profiles tidak ditemukan');
     }
+
     /** @test */
     public function it_creates_directories_if_they_do_not_exist()
     {
