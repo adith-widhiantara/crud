@@ -111,15 +111,17 @@ abstract class BaseCrudService
         }
 
         $query->where(function (Builder $q) use ($columns, $search) {
-            foreach ($columns as $column) {
-                if (str_contains($column, '.')) {
-                    $lastDotPosition = strrpos($column, '.');
-                    $relation = substr($column, 0, $lastDotPosition);
-                    $field = substr($column, $lastDotPosition + 1);
-                    $q->orWhereRelation($relation, $field, 'LIKE', "%{$search}%");
-                } else {
-                    $q->orWhere($column, 'LIKE', "%{$search}%");
-                }
+            $localColumns = array_filter($columns, fn($col) => !str_contains($col, '.'));
+            $relationColumns = array_filter($columns, fn($col) => str_contains($col, '.'));
+
+            if ($localColumns) {
+                $q->whereAny($localColumns, 'LIKE', "%{$search}%");
+            }
+            foreach ($relationColumns as $column) {
+                $lastDotPosition = strrpos($column, '.');
+                $relation = substr($column, 0, $lastDotPosition);
+                $field = substr($column, $lastDotPosition + 1);
+                $q->orWhereRelation($relation, $field, 'LIKE', "%{$search}%");
             }
         });
     }
