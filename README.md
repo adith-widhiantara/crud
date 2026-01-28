@@ -363,6 +363,10 @@ php artisan test
 
 ```
 
+## 🚀 Performance
+This package is designed for speed. Benchmarks show **less than 1ms overhead** compared to native Eloquent queries.
+See full [Benchmark Results](benchmark-result.md).
+
 Ensure you have set up your `phpunit.xml` or `.env.testing` database configuration.
 
 ---

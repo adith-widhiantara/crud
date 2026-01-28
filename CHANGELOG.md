@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.3.2] - 2026-01-28
+
+### Added
+
+- **Performance Testing**: Added benchmark tests suite to monitor query execution time and memory usage stability.
+- **Coverage Expansion**: Added more test cases to cover edge scenarios, ensuring robust code reliability.
+
+### Changed
+
+- **Search Optimization**: Refactored `searchableColumns` logic to utilize Laravel's `whereAny` method for cleaner and more efficient multi-column searching.
+
 ## [1.3.1] - 2026-01-10
 
 ### Added
